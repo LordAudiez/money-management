@@ -11,6 +11,7 @@ A one-screen money tracker: salary and additional income at the top, fixed costs
 - **Groups.** Drag an icon onto another one and wait a moment, and the two become a group with a name. A group shows the total and the status of everything in it.
 - **Food is a list.** Every line has a menu, a date and a price. The card shows the total of the month, and each line is on its date in the dashboard. The list starts empty every month.
 - **Dashboard.** Money left after each payment, by month, week or day. Tap a date to see what was used, or add a payment on it.
+- **Percent.** A donut chart on the dashboard: the income is 100%, every fixed cost is a part of it, and the rest is what is left. Tap a part, or its name, to bring it to the front. Tapping Food shows its menus in order, most used first, by money or by how often.
 - **Your own types.** Add new ones in the dropdown, and edit or delete any line in it, for fixed costs, additional income and payments. Each type has a name, an icon (80 to choose from) and a background colour.
 
 ## Files
