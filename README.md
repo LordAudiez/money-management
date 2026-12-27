@@ -9,16 +9,16 @@ A one-screen money tracker: salary and additional income at the top, fixed costs
 - **Fixed costs come back by themselves.** Turn on "Every month", or give a cost a number of months left. It counts down each month and stops after the final one. Every name stays in the dropdown.
 - **Dashboard.** Money left after each payment, by month, week or day. Tap a date to see what was used, or add a payment on it.
 - **Names can be changed or deleted**, for fixed costs, additional income and payments.
-- **Private.** You sign in with Google. Firebase keeps the numbers, and its rules refuse everyone except the owner.
+- **Private, with no sign-in.** You open your own private link once on each device. Firebase keeps the numbers, and its rules refuse everyone who does not have that link.
 
 ## Files
 
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole app: layout, month logic, dashboard and 3D background |
-| `firebase.js` | Google sign-in and saving to Firestore |
+| `firebase.js` | Opens the private link and saves to Firestore |
 | `firebase-config.js` | Which Firebase project to use. These values are public by design |
-| `firestore.rules` | The database rules. Put the owner's email in place of `OWNER_EMAIL` before using them |
+| `firestore.rules` | The database rules. Put the hash of your link's code in place of `LINK_HASH` before using them |
 
 There is no build step. Open `index.html` through any web server.
 
@@ -26,5 +26,12 @@ There is no build step. Open `index.html` through any web server.
 
 1. Create a project at https://console.firebase.google.com and add a web app.
 2. Copy its config into `firebase-config.js`.
-3. Turn on **Authentication > Google**, and add your site's address under **Settings > Authorized domains**.
-4. Create a **Firestore** database and paste in `firestore.rules` with your email.
+3. Make a secret code and its hash. Paste this in the browser console on any https page:
+
+   ```js
+   const code = crypto.randomUUID().replaceAll('-', '');
+   const bytes = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(code));
+   console.log({ code, hash: [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('') });
+   ```
+4. Create a **Firestore** database and paste in `firestore.rules`, with the hash in place of `LINK_HASH`.
+5. Open `https://<your site>/#key=<code>` once on each device. Anyone who has this link can see and change the numbers, so keep it secret and never put it in the repository.

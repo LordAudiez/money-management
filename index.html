@@ -667,7 +667,10 @@ function monthFace(y=+S.view.slice(0,4),dir=0){
   return{title:String(y),body:[el('div',{class:'two'},btn(String(y-1),()=>swap(monthFace(y-1),-1)),btn(String(y+1),()=>swap(monthFace(y+1),1))),g]};
 }
 const dateFace=(k=S.pick.slice(0,7))=>({title:full(k),body:[calendar(k,k===S.pick.slice(0,7)?+S.pick.slice(8):0,d=>{shut();goDate(iso(k,d))}),el('div',{class:'two'},btn(mon(plus(k,-1)),()=>swap(dateFace(plus(k,-1)),-1)),btn(mon(plus(k,1)),()=>swap(dateFace(plus(k,1)),1)))]});
-const curFace=()=>({title:'Currency',body:[el('div',{class:'cur'},...Object.entries(CUR).map(([c,t])=>el('button',{type:'button',class:'hov'+(c===cur()?' on':''),onclick:()=>{prefs({currency:c});shut()}},t))),...(window.claude?.signOut?[btn('Sign out',()=>claude.signOut())]:[])]});
+const curFace=()=>({title:'Currency',body:[el('div',{class:'cur'},...Object.entries(CUR).map(([c,t])=>el('button',{type:'button',class:'hov'+(c===cur()?' on':''),onclick:()=>{prefs({currency:c});shut()}},t))),...(window.claude?.link?[btn('Private link',()=>swap(linkFace()))]:[])]});
+/* only on the website: its private link opens the same numbers on another device */
+const linkFace=()=>({title:'Private link',back:()=>swap(curFace(),-1),body:[el('p',{class:'hint'},'Open this link once on another device to see the same numbers there. Anyone who has it can see and change them.'),btn('Copy link',()=>claude.link.copy().then(()=>{shut();toast('Private link copied. Keep it secret.')},()=>toast('The link could not be copied. Try again.')),'main'),btn('Remove from this device',()=>swap(linkOffFace()))]});
+const linkOffFace=()=>({title:'Remove the link here?',back:()=>swap(linkFace(),-1),body:[el('p',{class:'hint'},'Your numbers stay saved. To open them on this device again you need the link, so copy it first.'),el('div',{class:'acts'},btn('Keep it',()=>swap(linkFace(),-1)),btn('Remove',e=>{e.currentTarget.disabled=true;claude.link.remove()},'del'))]});
 
 /* ---------- the full summary, with the countdown for the coming months ---------- */
 function sumFace(){
@@ -833,7 +836,7 @@ function drawBar(dir){
 }
 function drawDock(){
   const k=S.view,L=ledger(k),fixed=totalIn(k),other=r2(L.used-fixed),short=L.inc>0&&L.left<0,e=$('left');
-  $('sum').classList.toggle('short',short);$('left-l').textContent=!S.ready&&!L.inc?'for '+month(k):short?'Short in '+month(k):'Left for '+month(k);
+  $('sum').classList.toggle('short',short);$('left-l').textContent=!S.ready&&!L.inc?(innerWidth<520?'Summary for ':'for ')+month(k):short?'Short in '+month(k):'Left for '+month(k);
   if(!L.inc){rolls.delete(e);e.textContent=S.ready?'Add salary first':'…';e.style.fontSize='19px'}else{if(!rolls.has(e))e.textContent='';e.style.fontSize='';roll(e,Math.abs(L.left))}
   $('sum').querySelector('.meter i').style.setProperty('--w',L.inc?Math.max(0,Math.min(100,L.left/L.inc*100))+'%':'0%');
   roll($('f-in'),L.inc);roll($('f-out'),fixed);$('f-oth').hidden=!other;roll($('f-pay'),other);
