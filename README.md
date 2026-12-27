@@ -8,6 +8,8 @@ A one-screen money tracker: salary and additional income at the top, fixed costs
 
 - **Add several fixed costs in a row.** "Add and next" keeps the popup open for the next one.
 - **Fixed costs come back by themselves.** Turn on "Every month", or give a cost a number of months left. It counts down each month and stops after the final one. Every name stays in the dropdown.
+- **Waiting or paid.** Every cost starts each month as Waiting. Tap its status to mark it Paid. "Left for" the month takes off only what is paid; "Left over estimate" shows what remains when everything is paid.
+- **Groups.** Drag one icon onto another to make a group, then name it. Drag more icons in, or out again. On a phone, hold an icon first. A group shows the total and the status of everything in it.
 - **Dashboard.** Money left after each payment, by month, week or day. Tap a date to see what was used, or add a payment on it.
 - **Your own types.** Add new ones in the dropdown, and edit or delete any line in it, for fixed costs, additional income and payments. Each type has a name, an icon (80 to choose from) and a background colour.
 - **Private, with no sign-in.** You open your own private link once on each device. Firebase keeps the numbers, and its rules refuse everyone who does not have that link.
