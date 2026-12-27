@@ -32,6 +32,7 @@
     #gate section{width:min(400px,100%);padding:30px 26px 26px;border-radius:36px;display:grid;gap:8px;text-align:center}
     #gate h2{font-size:26px}#gate p{color:var(--t2);text-wrap:balance}
     #gate form{display:grid;gap:12px;margin-top:14px}#gate .btn{min-height:52px;border-radius:26px}
+    @media (max-height:340px){#gate{padding:8px}#gate section{padding:14px 22px 16px;gap:4px}#gate form{margin-top:6px;gap:8px}#gate .btn{min-height:44px}}
   </style><section class="glass" role="dialog" aria-modal="true" aria-labelledby="gate-h"><h2 id="gate-h">Money management</h2><p role="status"></p>
   <form novalidate><div class="well"><input type="text" aria-label="Private link" placeholder="Paste your private link" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"></div><button class="btn main hov"></button></form></section>`;
   const field = gate.querySelector('input');
