@@ -6,6 +6,7 @@ A one-screen money tracker: salary and additional income at the top, fixed costs
 
 ## What it does
 
+- **Add several fixed costs in a row.** "Add and next" keeps the popup open for the next one.
 - **Fixed costs come back by themselves.** Turn on "Every month", or give a cost a number of months left. It counts down each month and stops after the final one. Every name stays in the dropdown.
 - **Dashboard.** Money left after each payment, by month, week or day. Tap a date to see what was used, or add a payment on it.
 - **Names can be changed or deleted**, for fixed costs, additional income and payments.
@@ -15,7 +16,7 @@ A one-screen money tracker: salary and additional income at the top, fixed costs
 
 | File | What it is |
 | --- | --- |
-| `index.html` | The whole app: layout, month logic, dashboard and 3D background |
+| `index.html` | The whole app: layout, month logic, dashboard, icons and the small 3D particles. It loads no 3D library |
 | `firebase.js` | Opens the private link and saves to Firestore |
 | `firebase-config.js` | Which Firebase project to use. These values are public by design |
 | `firestore.rules` | The database rules. Put the hash of your link's code in place of `LINK_HASH` before using them |
@@ -35,3 +36,9 @@ There is no build step. Open `index.html` through any web server.
    ```
 4. Create a **Firestore** database and paste in `firestore.rules`, with the hash in place of `LINK_HASH`.
 5. Open `https://<your site>/#key=<code>` once on each device. Anyone who has this link can see and change the numbers, so keep it secret and never put it in the repository.
+
+Add `?fps` to the address to see how many frames a second the page gets on your screen.
+
+## Credits
+
+Icons: [Solar Bold Duotone](https://www.figma.com/community/file/1166831539721848736) by 480 Design, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Colours are changed, and the car is drawn to match.
