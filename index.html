@@ -833,7 +833,7 @@ function drawBar(dir){
 }
 function drawDock(){
   const k=S.view,L=ledger(k),fixed=totalIn(k),other=r2(L.used-fixed),short=L.inc>0&&L.left<0,e=$('left');
-  $('sum').classList.toggle('short',short);$('left-l').textContent=!S.ready&&!L.inc?'Summary':short?'Short in '+month(k):'Left for '+month(k);
+  $('sum').classList.toggle('short',short);$('left-l').textContent=!S.ready&&!L.inc?'for '+month(k):short?'Short in '+month(k):'Left for '+month(k);
   if(!L.inc){rolls.delete(e);e.textContent=S.ready?'Add salary first':'…';e.style.fontSize='19px'}else{if(!rolls.has(e))e.textContent='';e.style.fontSize='';roll(e,Math.abs(L.left))}
   $('sum').querySelector('.meter i').style.setProperty('--w',L.inc?Math.max(0,Math.min(100,L.left/L.inc*100))+'%':'0%');
   roll($('f-in'),L.inc);roll($('f-out'),fixed);$('f-oth').hidden=!other;roll($('f-pay'),other);
