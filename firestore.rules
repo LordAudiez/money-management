@@ -1,10 +1,10 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Only someone who has the private link can open the numbers. Everything else is refused.
-    // LINK_HASH is the SHA-256 of the code in the link, so the code itself is not written here.
-    match /private/{code}/{list}/{item} {
-      allow read, write: if hashing.sha256(code).toHexString().lower() == 'LINK_HASH';
+    // There is no lock: everyone who opens the website can see, change and delete the numbers.
+    // Only the five lists the app uses are open. Everything else is refused.
+    match /open/main/{list}/{item} {
+      allow read, write: if list in ['costs', 'income', 'spend', 'menus', 'prefs'];
     }
   }
 }
